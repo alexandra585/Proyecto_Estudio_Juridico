@@ -57,6 +57,15 @@
     <div class="relleno"></div>
     <div class="usuario"><div class="avatar" id="u-av">··</div><div class="u-txt"><b id="u-nombre">…</b><small id="u-cargo"></small></div>
       <button class="btn-salir" id="salir" type="button" title="Cerrar sesión">${svg("salir")}</button></div>`;
+  // ---- Celular: el menú se cierra con el fondo oscuro, el botón ✕ o la tecla Esc.
+  //      Tocar la pantalla en la que ya está solo cierra el menú (no recarga ni se pierde lo que estaba llenando).
+  const cerrarMenu = () => document.body.classList.remove("menu-abierto");
+  aside.insertAdjacentHTML("afterbegin", '<button class="menu-cerrar" type="button" aria-label="Cerrar menú">✕</button>');
+  aside.querySelector(".menu-cerrar").addEventListener("click", cerrarMenu);
+  const fondoMenu = document.createElement("div"); fondoMenu.className = "menu-fondo"; fondoMenu.addEventListener("click", cerrarMenu);
+  document.body.appendChild(fondoMenu);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarMenu(); });
+  aside.addEventListener("click", (e) => { if (e.target.closest("a.item.activo")) { e.preventDefault(); cerrarMenu(); } });
 
   // ---- Barra superior: menú móvil, ruta, buscador en las tablas de la pantalla, fecha y rol
   const principal = document.querySelector("main.principal");

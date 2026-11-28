@@ -273,3 +273,34 @@ input::placeholder, textarea::placeholder { color: #9AA4B5; }
 .aviso-it.nuevo { background: #FFFBEF; } .aviso-it.nuevo b { font-weight: 800; }
 .aviso-it.urgente { background: #FFF5F5; } .aviso-it.urgente b { color: var(--rojo); }
 @media (max-width: 560px) { .avisos-panel { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; } }
+
+/* =====================================================================
+   CELULAR (responsive) · solo pantallas pequeñas; en computadora no cambia nada.
+   - La página ya no se estira a lo ancho: cada tabla se desliza dentro de su recuadro.
+   - El menú lateral se cierra con el fondo oscuro, el botón ✕ o la tecla Esc (js/menu.js).
+   ===================================================================== */
+@media (max-width: 900px) {
+  .principal { overflow-x: clip; }
+  .tarjeta, .dos-col > *, .grid-2 > *, .fila > *, .campo { min-width: 0; }
+  table.tabla { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .detalle dl { grid-template-columns: 1fr; gap: 2px; }
+  .detalle dd { margin-bottom: 8px; overflow-wrap: anywhere; }
+  .horas { grid-template-columns: repeat(3, 1fr); }
+  input, select, textarea { max-width: 100%; }
+  .aviso, .alerta, .tarjeta p { overflow-wrap: anywhere; }
+  .lateral { overflow-y: auto; z-index: 60; }
+  .menu-fondo { display: none; position: fixed; inset: 0; background: rgba(10, 20, 40, .45); z-index: 55; }
+  body.menu-abierto .menu-fondo { display: block; }
+  .menu-cerrar { display: grid; place-items: center; position: absolute; top: 14px; right: 12px; width: 34px; height: 34px;
+    border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #fff; font-size: 16px; cursor: pointer; }
+}
+@media (min-width: 901px) { .menu-cerrar, .menu-fondo { display: none !important; } }
+@media (max-width: 560px) {
+  .kpis, .alertas { grid-template-columns: 1fr; }
+  .kpi b { white-space: normal; }
+  .horas { grid-template-columns: repeat(2, 1fr); }
+  .barra-sup { gap: 8px 10px; padding-top: 8px; padding-bottom: 8px; }
+  .barra-sup .ruta { flex: 1 1 0; min-width: 0; }
+  .barra-sup .rol-chip { font-size: 11px; padding: 4px 9px; }
+  .barra-sup .buscador { order: 5; }
+}

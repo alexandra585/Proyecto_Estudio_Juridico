@@ -175,3 +175,23 @@ body.landing { font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #1E24
 .campo.ok input { border-color: #43A047; }
 .campo.error .pista { display: none; }
 @media (max-width: 420px) { .btn-portal { display: none; } }
+
+/* =====================================================================
+   Barra superior en pantallas medianas (laptop / ventana reducida):
+   los textos no se parten en 2 líneas y, si ya no caben, aparece el menú ☰.
+   ===================================================================== */
+.landing .cabecera .menu a, .landing .btn-cab, .landing .cabecera .logo b { white-space: nowrap; }
+.landing .btn-cab { align-self: center; }
+@media (max-width: 1280px) {
+  .landing .cabecera .contenedor { gap: 16px; }
+  .landing .cabecera .menu { gap: 18px; }
+  .landing .btn-cab { padding: 10px 14px; font-size: 14px; }
+}
+@media (max-width: 1050px) {
+  .landing .menu { display: none; }
+  .hamb-l { display: block; } .btn-cab { display: none; }
+  .menu .menu-portal { display: block; color: var(--gold-claro); font-weight: 700; }
+  body.nav-abierta .menu { display: flex; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; background: #14254A; padding: 16px 24px; gap: 14px; }
+  .landing .cabecera .contenedor { justify-content: flex-start; }
+  .landing .btn-portal { margin-left: auto; }
+}
